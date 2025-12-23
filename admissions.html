@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions: MarketMinds</title>
+  <style>
+        :root {
+  --dark-purple: #14034C;
+  --light-blue: #50ABFF;
+  --yellow: #FDC22B;
+  --orange: #FF914D;
+  --white: #FFFFFF;
+  --navy-blue: #1A4091;
+  --gray-bg: #FFFFFF;
+  --font-main: 'Montserrat', Arial, sans-serif;
+  --transition: 0.3s cubic-bezier(0.4,0.1,0.2,1);
+  --main-content-width: 1100px;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  background: #fff;
+  color: var(--dark-purple);
+  scroll-behavior: smooth;
+  min-width: 0;
+  width: 100%;
+}
+header {
+  background: var(--dark-purple);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px 0 rgba(20,3,76,0.08);
+}
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+}
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+.navbar-logo img {
+  height: 44px;
+  width: auto;
+  border-radius: 8px;
+  background: var(--white);
+  object-fit: contain;
+  box-shadow: 0 2px 8px 0 rgba(20,3,76,0.08);
+}
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.navbar-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  transition: color var(--transition);
+  position: relative;
+  padding: 0.25em 0.5em;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.navbar-links a.active, .navbar-links a:hover {
+  background: var(--light-blue);
+  color: var(--dark-purple);
+}
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  height: 40px;
+  width: 40px;
+  margin-left: 1rem;
+}
+.navbar-toggle span {
+  display: block;
+  height: 4px;
+  width: 28px;
+  background: var(--white);
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+@media (max-width: 860px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+  .navbar-links {
+    position: absolute;
+    right: 0;
+    top: 64px;
+    flex-direction: column;
+    background: var(--dark-purple);
+    width: 100vw;
+    max-width: 320px;
+    gap: 0.5rem;
+    box-shadow: 0 6px 24px 0 rgba(20,3,76,0.13);
+    display: none;
+    align-items: flex-start;
+    padding: 1.5rem 2rem 2rem 2rem;
+  }
+  .navbar-links.open {
+    display: flex;
+  }
+  .navbar-toggle {
+    display: flex;
+  }
+}
+footer {
+  background: #0D2B6D;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  height: 150px;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url('classroom-footer.jpg') center/cover no-repeat;
+  opacity: 0.65;
+  mix-blend-mode: multiply;
+  z-index: 0;
+  pointer-events: none;
+}
+.footer-main-row {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 110px;
+  min-height: 0;
+}
+.footer-socials {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+}
+.footer-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-social-icon {
+  background: transparent;
+  border-radius: 8px;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.footer-social-icon img {
+  width: 80px;
+  height: 80px;
+  display: block;
+  background: none;
+  border-radius: 0;
+}
+.footer-social-link:hover .footer-social-icon,
+.footer-social-link:focus .footer-social-icon {
+  border-color: #d9e8ff;
+  background: #232b53;
+}
+.footer-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-logo {
+  width: 100px;
+  height: auto;
+  margin-right: 16px;
+}
+.footer-center-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.footer-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  margin-bottom: 2px;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+.footer-tagline {
+  font-size: 16px;
+  font-weight: 600;
+  color: #d9e8ff;
+  letter-spacing: 0.01em;
+  margin-top: 3px;
+}
+.footer-backtotop-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+  height: 100%;
+}
+.footer-backtotop {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0 2px;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.footer-backtotop:hover,
+.footer-backtotop:focus {
+  color: #d9e8ff;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .footer-main-row {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    height: auto;
+    width: 100vw;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .footer-socials, .footer-backtotop-wrap {
+    padding: 0;
+  }
+  .footer-center {
+    margin-bottom: 4px;
+  }
+  .footer-logo {
+    width: 70px;
+  }
+  .footer-title {
+    font-size: 18px;
+  }
+  .footer-tagline {
+    font-size: 13px;
+  }
+}
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, var(--dark-purple) 60%, var(--light-blue) 100%);
+  overflow: visible;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero {
+  width: 100%;
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, var(--dark-purple) 60%, var(--light-blue) 100%);
+  overflow: visible;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 1000px;
+  height: 250px;
+  display: flex;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- UPDATED CARD STYLES TO MATCH SCREENSHOTS --- */
+
+.section-cards-uniform {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+/* Card Container */
+.member-cards-row, .leadership-cards-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Vertical Card Base */
+.event-card-outer {
+    background: #ffffff;
+    border-radius: 30px; /* Softer corners like screenshot */
+    box-shadow: 0 10px 40px rgba(26, 64, 145, 0.08);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    border: none;
+}
+
+.event-card-inner {
+    display: flex;
+    flex-direction: column; /* Vertical Layout */
+    align-items: center;    /* Center content */
+    text-align: left;       /* Text remains left-aligned inside centered card */
+    padding: 40px 30px;
+    height: 100%;
+}
+
+/* Icon / QR Image Container */
+.event-img-alone {
+    margin-bottom: 25px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.event-img-alone img {
+    width: 110px !important;
+    height: auto !important;
+    border-radius: 0; 
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Specific styling for the circular leadership icon */
+.leadership-icon-circle {
+    background: #000;
+    border-radius: 50%;
+    padding: 20px;
+    width: 100px;
+    height: 100px;
+}
+
+/* Text Elements */
+.member-card-title, .leadership-card-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #14034C;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.member-card-desc, .leadership-card-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Responsive Fix */
+@media (max-width: 1000px) {
+    .member-cards-row, .leadership-cards-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .event-card-outer {
+        width: 100%;
+        max-width: 450px;
+    }
+}
+.event-card-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 36px;
+  min-height: 160px;
+  max-width: 400px;
+}
+.event-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+.event-img-alone {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.event-img img,
+.event-img-alone img {
+  width: 100px;
+  height: 100px;
+  border-radius: 17px;
+  object-fit: cover;
+  background: #e9eff9;
+  box-shadow: 0 2px 8px 0 rgba(80,171,255,0.13);
+  flex-shrink: 0;
+  margin-right: 0;
+}
+
+.member-card-title,
+.leadership-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+.member-card-desc,
+.leadership-card-desc {
+  color: #14034C;
+  font-size: 1.01rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+.member-card-qrdesc,
+.leadership-card-qrdesc {
+  font-size: 0.99rem;
+  color: #14034C;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 500;
+  margin-top: 7px;
+}
+
+/* Remove image column for member/leadership cards that don't have image */
+.event-card-inner .event-card-content {
+  min-width: 0;
+}
+.admissions-container {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    .section-strong-title {
+        font-size: 3.2rem; /* Large as per screenshot */
+        font-weight: 800;
+        color: var(--orange);
+        margin-bottom: 50px;
+        text-align: left;
+        letter-spacing: -0.02em;
+    }
+
+    .cards-row {
+        display: flex;
+        flex-direction: row;
+        gap: 30px;
+        align-items: stretch;
+        justify-content: center;
+    }
+
+    .custom-card {
+        background: #fff;
+        border-radius: 35px; /* Rounded corners as seen */
+        box-shadow: 0 15px 45px rgba(26, 64, 145, 0.1);
+        flex: 1;
+        padding: 50px 35px;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centers items vertically */
+        text-align: center;
+    }
+
+    .card-icon-wrap {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .card-icon-wrap img {
+        width: 130px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Leadership specific circle icon */
+    .leadership-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .card-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--dark-purple);
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    .card-body-text {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: #14034C;
+        text-align: left; /* Text is left aligned in screenshot */
+        font-weight: 500;
+    }
+
+    .card-subtext {
+        margin-top: 15px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--dark-purple);
+        text-align: left;
+        width: 100%;
+    }
+
+    .section-break {
+        width: 100%;
+        height: 1px;
+        background: #eee;
+        margin: 80px 0;
+    }
+/* For cards without image (2nd/3rd card), hide the image cell with display:none in HTML if necessary */
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .member-cards-row, .leadership-cards-row { flex-direction: column; gap: 26px; max-width: 98vw; }
+  .event-card-inner { padding: 24px 10px; max-width: 97vw; }
+}
+@media (max-width: 700px) {
+  .event-card-inner { flex-direction: column; align-items: center; padding: 14px 3vw; }
+  .event-img img, .event-img-alone img { width: 64px; height: 64px; }
+}
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 900;
+  font-family: var(--font-main);
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+.addmissions_img{
+  width: 60% !important; 
+  height: 200px;
+}
+.addmissions2_img {
+  /* Forces the image to be much larger to fill the card's width */
+  width: 100% !important; 
+  max-width: 280px; /* Adjust this number to make it even larger if needed */
+  
+  /* Ensures the height adjusts automatically so it isn't squished */
+  height: auto !important;
+  
+  /* Centers the image within the container */
+  display: block;
+  margin: 0 auto;
+  
+  /* Standardizes the look to match the high-quality screenshots */
+  object-fit: contain;
+  padding: 10px;
+}.section-title.orange { color: #FF914D; }
+.section-strong-title {
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.13;
+  padding-bottom: 2px;
+  text-shadow: 0 3px 18px rgba(26,64,145,0.05);
+}
+@media (max-width: 900px) {
+  .section-title, .section-strong-title { font-size: 1.27rem; }
+}
+@media (max-width: 600px) {
+  .section-title, .section-strong-title { font-size: 1.08rem; }
+}
+
+
+.navbar-links button {
+  background: none;
+  border: none;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  transition: color var(--transition), background var(--transition);
+  position: relative;
+  padding: 0.25em 0.5em;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+.navbar-links button:hover,
+.navbar-links button.active {
+  background: var(--light-blue);
+  color: var(--dark-purple);
+}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <img src="logo.png" alt="MarketMinds Logo" id="header-logo" />
+      </div>
+      <div class="navbar-toggle" id="navbar-toggle" aria-label="Open Menu" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="navbar-links" id="navbar-links">
+     <button id="index" data-section="index">Home</button>
+        <script>
+          document.getElementById("index").onclick = function() {
+            window.location.href = "index.html";
+          };
+        </script>
+        <button id="aboutus" data-section="aboutUs">About Us</button>
+        <script>
+          document.getElementById("aboutus").onclick = function() {
+            window.location.href = "aboutUs.html";
+          };
+        </script>
+        <button id="events" data-section="events">Events</button>
+        <script>
+          document.getElementById("events").onclick = function() {
+            window.location.href = "events.html";
+          };
+        </script>
+        <button id="leadership" data-section="leadership">Leadership</button>
+        <script>
+          document.getElementById("leadership").onclick = function() {
+            window.location.href = "leaderS_hip.html";
+          };
+        </script>
+        <button id="admissions" data-section="admissions">Admissions</button>
+        <script>
+          document.getElementById("admissions").onclick = function() {
+            window.location.href = "admissions.html";
+          };
+        </script>
+        <button id="chapters" data-section="chapters">Chapters</button>
+        <script>
+          document.getElementById("chapters").onclick = function() {
+            window.location.href = "chapters.html";
+          };
+        </script>
+      <button id="hinton" data-section="hinton">HintonYEA</button>
+      <script>
+        document.getElementById("hinton").onclick = function() {
+          window.location.href = "hinton.html";
+        };
+        </script>
+        <button id="contact" data-section="contact">Contact Us</button>
+        <script>
+          document.getElementById("contact").onclick = function() {
+            window.location.href = "contact.html";
+          };
+        </script>
+  
+      </div>
+    </nav>
+  </header>
+    <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="admissionsBanner.jpg" style="width:800px; margin-left:50px" alt="Events Banner" class="hero-img">
+      <img src="admissionsBanner.jpg" style="margin-left:50px" alt="Events Banner" class="hero-img">
+      <img src="admissionsBanner.jpg" style="margin-left:50px" alt="Events Banner" class="hero-img">
+
+    </div>  
+  </section>
+  <div style="margin-left: 61px; height:50px; width:1400px; background: #fff;"></div>
+
+  <!-- Become a Member Section  -->
+  <div class="admissions-container">
+    <h1 class="section-strong-title">Become a Member</h1>
+    
+    <div class="cards-row">
+      <div class="custom-card">
+        <div class="card-icon-wrap">
+          <img src="membership.png" class ="addmissions_img" alt="QR Code">
+        </div>
+        <h2 class="card-title">Fill out membership form</h2>
+        <p class="card-body-text">
+          Start your journey with MarketMinds by filling out our leadership form, which helps us understand your interests and goals. This step ensures we place you in the best position to grow and contribute.
+        </p>
+      </div>
+
+      <div class="custom-card">
+        <div class="card-icon-wrap">
+          <img src="checkMark.jpg" class ="addmissions_img" alt="Wait for Approval">
+        </div>
+        <h2 class="card-title">Wait for Approval</h2>
+        <p class="card-body-text">
+          Once submitted, applications are reviewed within a couple of weeks. After approval, you’ll be added to all our groups and social platforms to stay fully connected.
+        </p>
+      </div>
+
+      <div class="custom-card">
+        <div class="card-icon-wrap">
+          <img src="trophy.jpg" class ="addmissions_img" alt="Active Member">
+        </div>
+        <h2 class="card-title">Be an active member</h2>
+        <p class="card-body-text">
+          As a member, you’ll take part in workshops, competitions, and events while building valuable marketing and leadership skills. Active engagement is the best way to maximize your experience.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-break"></div>
+
+    <h1 class="section-strong-title">Join our leadership</h1>
+    
+    <div class="cards-row">
+      <div class="custom-card">
+        <div class="card-icon-wrap">
+          <img src="Auxiliary.png" alt="QR Code">
+        </div>
+        <h2 class="card-title" style="color: var(--orange);">Auxiliary Board</h2>
+        <div class="card-body-text">
+          The Auxiliary Board allows students to step into leadership by assisting officers with recruitment and event planning. High-performing members are promoted into Officer roles. What we look for:
+          <div style="margin-top:15px; font-weight: 600;">
+            * Strong communication and collaboration skills<br>
+            * Reliability and follow-through on commitments<br>
+            * Creativity and initiative in problem-solving
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-card">
+        <div class="card-icon-wrap">
+          <img src="HSBoard.jpg" class ="addmissions2_img" alt="Directory Board">
+        </div>
+        <h2 class="card-title" style="color: var(--navy-blue);">HS Directory Board</h2>
+        <div class="card-body-text">
+          Our Directory Board is the backbone of MarketMinds, composed of dedicated high school leaders who oversee operations and guide middle school officers. What we look for:
+          <div style="margin-top:15px; font-weight: 600;">
+            * Proven leadership and organizational skills<br>
+            * Experience in marketing, sales, or event management<br>
+            * Commitment to growing MarketMinds’ impact
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height:40px;"></div>
+    <!-- FOOTER -->
+    <div style="height: 50px; background: #fff;"></div>
+    <footer>
+      <div class="footer-bg"></div>
+      <div class="footer-main-row">
+        <!-- Left: Instagram Icon Only -->
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/joinmarketminds" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+            <span class="footer-social-icon">
+              <img src="logo-insta.png" alt="Instagram" />
+            </span>
+          </a>
+          <a href="https://x.com/joinMarketMinds" style="margin-left: 30px;"class="footer-social-link" aria-label="Twitter" target="_blank" rel="noopener">
+            <span class="footer-social-icon">
+              <img src="x-social-media-round-icon.webp" alt="Instagram" />
+            </span>
+          </a>
+        </div>
+        <!-- Center: Logo + Text -->
+        <div class="footer-center">
+          <img src="marketminds-logo-lightbulb-brain.png" alt="MarketMinds Logo" class="footer-logo" />
+          <div class="footer-center-text">
+            <div class="footer-title">MARKETMINDS</div>
+            <div class="footer-tagline">Drive the Next Big Thing</div>
+          </div>
+        </div>
+        <!-- Right: Back to Top -->
+        <div class="footer-backtotop-wrap">
+          <a href="#" class="footer-backtotop" id="backtotop-btn">Back to Top</a>
+        </div>
+      </div>
+    </footer>  
+    <script>
+      
+    </script>
+  
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leadership: MarketMinds</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MarketMinds Leadership Structure">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+            :root {
+  --dark-purple: #14034C;
+  --light-blue: #50ABFF;
+  --yellow: #FDC22B;
+  --orange: #FF914D;
+  --white: #FFFFFF;
+  --navy-blue: #1A4091;
+  --gray-bg: #FFFFFF;
+  --font-main: 'Montserrat', Arial, sans-serif;
+  --transition: 0.3s cubic-bezier(0.4,0.1,0.2,1);
+  --main-content-width: 1100px;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  background: #fff;
+  color: var(--dark-purple);
+  scroll-behavior: smooth;
+  width: 100%;
+  min-width: 0;
+}
+header {
+  background: var(--dark-purple);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px 0 rgba(20,3,76,0.08);
+}
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+}
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+.navbar-logo img {
+  height: 44px;
+  width: auto;
+  border-radius: 8px;
+  background: var(--white);
+  object-fit: contain;
+  box-shadow: 0 2px 8px 0 rgba(20,3,76,0.08);
+}
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.navbar-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  transition: color var(--transition);
+  position: relative;
+  padding: 0.25em 0.5em;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.navbar-links a.active, .navbar-links a:hover {
+  background: var(--light-blue);
+  color: var(--dark-purple);
+}
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  height: 40px;
+  width: 40px;
+  margin-left: 1rem;
+}
+.navbar-toggle span {
+  display: block;
+  height: 4px;
+  width: 28px;
+  background: var(--white);
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+@media (max-width: 860px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+  .navbar-links {
+    position: absolute;
+    right: 0;
+    top: 64px;
+    flex-direction: column;
+    background: var(--dark-purple);
+    width: 100vw;
+    max-width: 320px;
+    gap: 0.5rem;
+    box-shadow: 0 6px 24px 0 rgba(20,3,76,0.13);
+    display: none;
+    align-items: flex-start;
+    padding: 1.5rem 2rem 2rem 2rem;
+  }
+  .navbar-links.open {
+    display: flex;
+  }
+  .navbar-toggle {
+    display: flex;
+  }
+}
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, var(--dark-purple) 60%, var(--light-blue) 100%);
+  overflow: visible;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero {
+  width: 100%;
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, var(--dark-purple) 60%, var(--light-blue) 100%);
+  overflow: visible;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 1000px;
+  height: 250px;
+  display: flex;
+  z-index: 1;
+  pointer-events: none;
+}
+    :root {
+      --dark-purple: #14034C;
+      --light-blue: #50ABFF;
+      --yellow: #FDC22B;
+      --orange: #FF914D;
+      --white: #FFFFFF;
+      --navy-blue: #1A4091;
+      --gray-bg: #FFFFFF;
+      --font-main: 'Montserrat', Arial, sans-serif;
+      --transition: 0.3s cubic-bezier(0.4,0.1,0.2,1);
+      --main-content-width: 1100px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background: #fff;
+      color: var(--dark-purple);
+      scroll-behavior: smooth;
+      min-width: 0;
+      width: 100%;
+    }
+
+    header {
+      background: var(--dark-purple);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px 0 rgba(20,3,76,0.08);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+    }
+
+    .navbar-logo img {
+      height: 44px;
+      width: auto;
+      border-radius: 8px;
+      background: var(--white);
+      object-fit: contain;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .navbar-links button {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      transition: all var(--transition);
+      padding: 0.25em 0.5em;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .navbar-links button:hover {
+      background: var(--light-blue);
+      color: var(--dark-purple);
+    }
+
+    .navbar-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .navbar-toggle span {
+      display: block;
+      height: 4px;
+      width: 28px;
+      background: var(--white);
+      margin: 4px 0;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 860px) {
+      .navbar-links {
+        position: absolute;
+        right: 0;
+        top: 64px;
+        flex-direction: column;
+        background: var(--dark-purple);
+        width: 100vw;
+        max-width: 320px;
+        display: none;
+        padding: 1.5rem;
+      }
+      .navbar-links.open { display: flex; }
+      .navbar-toggle { display: flex; }
+    }
+
+    /* HERO SECTION */
+    .hero {
+      width: 100%;
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      background: linear-gradient(120deg, var(--dark-purple) 60%, var(--light-blue) 100%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      z-index: 1;
+    }
+
+    .hero-img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, var(--dark-purple) 60%, var(--light-blue) 100%);
+      opacity: 0.06;
+      z-index: 2;
+    }
+
+    /* LEADERSHIP GRID STYLING */
+    .leadership-board-title {
+      color: #1A4091; /* Matches reference navy */
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 60px auto 30px auto;
+    }
+
+    .leadership-board-box {
+      background: transparent; /* Changed from gray to match transparent reference */
+      padding: 20px;
+      margin: 0 auto 50px auto;
+      width: 95%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 columns side-by-side */
+      gap: 30px;
+    }
+
+    .leader-entry {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .leader-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%; /* Circles */
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .leader-info {
+      width: 100%;
+    }
+
+    .leader-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1A4091;
+      margin-bottom: 5px;
+    }
+
+    .leader-role {
+      display: block;
+      color: #FF914D;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .leader-desc {
+      font-size: 0.95rem;
+      color: #1A4091;
+      opacity: 0.8;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0D2B6D;
+      padding: 40px 0;
+      position: relative;
+      color: white;
+    }
+
+    .footer-main-row {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-socials { display: flex; gap: 20px; }
+    .footer-social-icon img { width: 50px; height: 50px; }
+    .footer-logo { width: 80px; margin-right: 15px; }
+    .footer-center { display: flex; align-items: center; }
+    .footer-title { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+    .footer-tagline { color: #d9e8ff; font-size: 14px; }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      .leadership-board-box { grid-template-columns: repeat(2, 1fr); }
+      .leader-img { width: 160px; height: 160px; }
+    }
+
+    @media (max-width: 600px) {
+      .leadership-board-box { grid-template-columns: 1fr; }
+      .footer-main-row { flex-direction: column; gap: 30px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <img src="logo.png" alt="MarketMinds Logo">
+      </div>
+      <div class="navbar-toggle" id="navbar-toggle">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="navbar-links" id="navbar-links">
+        <button onclick="location.href='index.html'">Home</button>
+        <button onclick="location.href='aboutUs.html'">About Us</button>
+        <button onclick="location.href='events.html'">Events</button>
+        <button onclick="location.href='leaderS_hip.html'">Leadership</button>
+        <button onclick="location.href='admissions.html'">Admissions</button>
+        <button onclick="location.href='chapters.html'">Chapters</button>
+        <button onclick="location.href='hinton.html'">HintonYEA</button>
+        <button onclick="location.href='contact.html'">Contact Us</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="leadershipBanner.jpg" alt="Banner" class="hero-img">
+      <img src="leadershipBanner.jpg" alt="Banner" class="hero-img">
+    </div>  
+  </section>
+
+  <main>
+    <h2 class="leadership-board-title">High School Directory Board</h2>
+    <div class="leadership-board-box">
+      <div class="leader-entry">
+        <img src="harsh.jpg" class="leader-img" alt="Harswarup">
+        <div class="leader-info">
+          <div class="leader-name">Harswarup Bathe Balaji</div>
+          <span class="leader-role">Executive Director</span>
+          <div class="leader-desc">Favorite Sport: Basketball</div>
+        </div>
+      </div>
+      <div class="leader-entry">
+        <img src="atharva.jpg" class="leader-img" alt="Atharv">
+        <div class="leader-info">
+          <div class="leader-name">Atharv Chinnavarapu</div>
+          <span class="leader-role">Director of Financial Operations</span>
+          <div class="leader-desc">Favorite TV Show: Songs of War</div>
+        </div>
+      </div>
+      <div class="leader-entry">
+        <img src="varsha.jpg" class="leader-img" alt="Varsha">
+        <div class="leader-info">
+          <div class="leader-name">Varsha Sivakumar</div>
+          <span class="leader-role">Director of Web Development</span>
+          <div class="leader-desc">Favorite Color: Red</div>
+        </div>
+      </div>
+      <div class="leader-entry">
+        <img src="anish.jpg" class="leader-img" alt="Anish">
+        <div class="leader-info">
+          <div class="leader-name">Anish Anasam</div>
+          <span class="leader-role">Director of Records & Comm.</span>
+          <div class="leader-desc">Favorite City: Boston, MA</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="leadership-board-title">Middle School Officer Board</h2>
+    <div class="leadership-board-box">
+      <div class="leader-entry">
+        <img src="president.jpg" class="leader-img" alt="Akhil">
+        <div class="leader-info">
+          <div class="leader-name">Akhil Garina</div>
+          <span class="leader-role">President</span>
+          <div class="leader-desc">Favorite Sport: Tennis</div>
+        </div>
+      </div>
+      <div class="leader-entry">
+        <img src="blank.jpeg" class="leader-img" alt="Vacant">
+        <div class="leader-info">
+          <div class="leader-name">Vice-President</div>
+          <span class="leader-role">Coming Soon...</span>
+        </div>
+      </div>
+      <div class="leader-entry">
+        <img src="blank.jpeg" class="leader-img" alt="Vacant">
+        <div class="leader-info">
+          <div class="leader-name">Social Media Co-Officers (2)</div>
+          <span class="leader-role">Coming Soon...</span>
+        </div>
+      </div>
+      <div class="leader-entry">
+        <img src="blank.jpeg" class="leader-img" alt="Vacant">
+        <div class="leader-info">
+          <div class="leader-name">Recruitment/Outreach Officer</div>
+          <span class="leader-role">Coming Soon...</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-main-row">
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/joinmarketminds" target="_blank" class="footer-social-icon">
+          <img src="logo-insta.png" alt="Instagram">
+        </a>
+        <a href="https://x.com/joinMarketMinds" target="_blank" class="footer-social-icon">
+          <img src="x-social-media-round-icon.webp" alt="Twitter">
+        </a>
+      </div>
+      <div class="footer-center">
+        <img src="marketminds-logo-lightbulb-brain.png" alt="Logo" class="footer-logo">
+        <div class="footer-text">
+          <div class="footer-title">MARKETMINDS</div>
+          <div class="footer-tagline">Drive the Next Big Thing</div>
+        </div>
+      </div>
+      <a href="#" id="backtotop-btn" style="color:white; text-decoration:none; font-weight:600;">Back to Top</a>
+    </div>
+  </footer>
+
+  <script>
+    const navbarToggle = document.getElementById('navbar-toggle');
+    const navbarLinks = document.getElementById('navbar-links');
+    navbarToggle.addEventListener('click', () => navbarLinks.classList.toggle('open'));
+
+    document.getElementById('backtotop-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  </script>
+</body>
+</html>
